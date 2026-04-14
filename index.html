@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Maschinen Planer</title>
+
+<style>
+body {
+    margin: 0;
+    display: flex;
+    font-family: Arial;
+}
+
+/* Grid links */
+#grid {
+    display: grid;
+    grid-template-columns: repeat(10, 60px);
+    grid-template-rows: repeat(10, 60px);
+    gap: 2px;
+    padding: 10px;
+    background: #222;
+}
+
+/* einzelne Felder */
+.cell {
+    background: #444;
+    border: 1px solid #666;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 10px;
+}
+
+/* rechte Seite */
+#sidebar {
+    width: 200px;
+    background: #111;
+    color: white;
+    padding: 10px;
+}
+
+button {
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div id="grid"></div>
+
+<div id="sidebar">
+    <h3>Maschinen</h3>
+    <button onclick="select('Bohrer')">Bohrer</button>
+    <button onclick="select('Ofen')">Ofen</button>
+    <button onclick="select('Pipe')">Pipe</button>
+    <button onclick="select('Löschen')">Löschen</button>
+</div>
+
+<script>
+let selected = "Bohrer";
+const grid = document.getElementById("grid");
+
+/* Grid erstellen */
+for (let i = 0; i < 100; i++) {
+    let cell = document.createElement("div");
+    cell.className = "cell";
+
+    cell.onclick = function () {
+        if (selected === "Löschen") {
+            cell.innerText = "";
+        } else {
+            cell.innerText = selected;
+        }
+    };
+
+    grid.appendChild(cell);
+}
+
+/* Auswahl ändern */
+function select(type) {
+    selected = type;
+}
+</script>
+
+</body>
+</html>
